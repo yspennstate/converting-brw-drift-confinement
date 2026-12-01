@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title[Common-support drift confinement in converting BRW]{Common-support drift confinement in converting branching random walks}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60J80, 60K35, 60F10}
+\keywords{branching random walk, competing growth, type conversion, drift confinement, supermartingale barrier}
+
+\begin{document}
+
+\begin{abstract}
+We show that a strict radial speed advantage does not guarantee almost-sure infinite coloring for small positive conversion probability $p > 0$ in two-type converting branching random walks under finite-range nearest-neighbor support assumptions that allow drift. On $\mathbb{Z}^2$, we give both types the identical nearest-neighbor displacement law $\nu(-e_1) = 4/5$, $\nu(e_1) = 1/10$, $\nu(\pm e_2) = 1/20$, with bounded positive offspring means $m_b = 7/5 > 101/100 = m_r$. The free exact left-ray speeds satisfy $v_b(-e_1) = 1 > 19/20 > v_r(-e_1) > 7/10$, so blue colors infinitely many sites almost surely at $p = 0$. Yet starting red at $0$ and blue at $e_1$, for every $p \in (0, 1]$ and any local tie rule, blue colors only its initial site $\{e_1\}$ with probability at least $(48708 / 153125) p$. The obstruction is local transience permitted by the support hypotheses; radial speed existence is proved directly on the axis without invoking a shape theorem requiring local recurrence.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Consider the two-type converting branching random walk of Deijfen and Vilkas~\cite{DV} on $\Z^2$. At generation $0$, place one red particle at $0$ and one blue particle at $e_1 = (1, 0)$, permanently coloring $0$ red and $e_1$ blue while leaving all other sites uncolored. In each generation, every particle of type $i \in \{r, b\}$ is replaced by $K_i$ children whose displacements are independent draws from a jump law $\nu_i$ (conditional on $K_i$, and independent across distinct particles). Children landing on uncolored sites permanently color them with their own type (using any local tie rule if both types arrive simultaneously). Immediately after site coloring, each child standing on an opposite-colored site independently converts to that site's type with probability $p \in [0, 1]$, determining its reproduction law in the next generation. Write $S_b$ for the set of sites ever colored blue and $G_b = \{|S_b| = \infty\}$.
+
+For a free one-type branching random walk started at the origin, let $D_n$ be the set of sites visited by generation $n$, and define the exact leftward ray front and ray hitting times by
+\[
+R_n = \max\bigl(\{k \ge 0 : -k e_1 \in D_n\} \cup \{0\}\bigr), \qquad
+T(k) = \inf\{n \ge 0 : -k e_1 \in D_n\}.
+\]
+Deijfen and Vilkas~\cite[Proposition~2(a)]{DV} prove $\Pp_0(G_b) = 1$ under a directional speed advantage, and~\cite[Theorem~2]{DV} proves $\Pp_p(G_b) = 1$ for sufficiently small $p > 0$ under the microscopic reach-advantage condition $m_b \nu_b\{z : \langle u, z \rangle > \rho_r(u)\} > 1$ (where $\rho_r(u) = \max_{z \in \operatorname{supp}\nu_r} \langle u, z \rangle$). Section~1.1 of~\cite{DV} asks whether this microscopic hypothesis can be replaced by a macroscopic speed or shape advantage (see also~\cite{GJ} for $p = 0$ coexistence and~\cite{Biggins,CP} for branching random walk shapes).
+
+Here we show that when drift is permitted under common nearest-neighbor support, the answer is negative: a strict exact-ray speed advantage does not prevent blue confinement with probability $\Omega(p)$ for every $p \in (0, 1]$.
+
+\begin{theorem}[Common-support drift confinement]\label{thm:main}
+On $\Z^2$, assign both types the identical nearest-neighbor displacement law
+\begin{equation}\label{eq:kernel}
+\nu(-e_1) = \frac{4}{5}, \qquad \nu(e_1) = \frac{1}{10}, \qquad \nu(e_2) = \nu(-e_2) = \frac{1}{20},
+\end{equation}
+and the positive bounded offspring laws
+\begin{equation}\label{eq:offspring}
+\Pp(K_r = 1) = \frac{99}{100}, \quad \Pp(K_r = 2) = \frac{1}{100}, \qquad
+\Pp(K_b = 1) = \frac{3}{5}, \quad \Pp(K_b = 2) = \frac{2}{5},
+\end{equation}
+with means $m_b = 7/5 > 101/100 = m_r$. Their free left-ray speeds exist almost surely and satisfy
+\[
+v_b(-e_1) = 1 > \frac{19}{20} > v_r(-e_1) > \frac{7}{10}.
+\]
+Starting red at $0$ and blue at $e_1$, we have $\Pp_0(G_b) = 1$, whereas for every $p \in (0, 1]$ and any local tie rule,
+\begin{equation}\label{eq:failure}
+\Pp_p(S_b = \{e_1\}) \ge \frac{48708}{153125}\, p.
+\end{equation}
+In particular, $\Pp_p(G_b) < 1$ for every $p \in (0, 1]$.
+\end{theorem}
+
+Intuitively, the confinement mechanism is elementary and transparent. Because the jump law drifts left with mean $(-7/10, 0)$, with probability $(1188/3125) p$ both initial particles produce a single child jumping left in generation~$1$, causing the blue child to land on the red origin $0$ and convert to red. At that moment only two red particles remain (at $-e_1$ and $0$), and the sole blue site $e_1$ is vacant. If no subsequent red descendant ever enters the half-space $H = \{x \in \Z^2 : x_1 \ge 1\}$, no blue particle can ever be regenerated; a base-$7$ exponential supermartingale shows this all-time avoidance holds with probability at least $41/49$, yielding $(1188/3125)(41/49) p = (48708/153125) p$. Notice that $\nu_b = \nu_r$ gives zero microscopic reach advantage in every direction, so~\cite[Theorem~2]{DV} is not contradicted; rather, the counterexample isolates local transience as a genuine obstruction absent from the support hypotheses alone (the locally recurrent or zero-drift version of~\cite[Section~1.1]{DV} remains open).
+
+Table~\ref{tab:notation} summarizes our notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (subscripts $r, b$ indicate red and blue).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\nu, q, r, s$ & Common jump law~\eqref{eq:kernel}: left $q = 4/5$, right $r = 1/10$, total vertical $s = 1/10$ \\
+$K_i, m_i$ & Offspring count and mean ($m_r = 101/100$, $m_b = 7/5$) \\
+$p, S_b, G_b$ & Conversion prob $p \in [0, 1]$, permanently blue sites, infinite coloring event $\{|S_b| = \infty\}$ \\
+$D_n, R_n, T(k)$ & Free visited set by generation $n$, exact left-ray front, hitting time of $-k e_1$ \\
+$v_i(-e_1), c_r$ & Free almost-sure left-ray speeds ($c_r = v_r(-e_1)$) \\
+$E, H, \tau$ & Gen-$1$ elimination event, half-space $\{x_1 \ge 1\}$, first entry time into $H$ \\
+$W_n, V_n$ & Free-red supermartingale $\sum_a 7^{X_a^{(1)}}$ and interacting potential $\sum_a 3^{X_a^{(1)}}$ \\
+$M(\theta), \kappa(\theta), I(c)$ & Leftward MGF, red cumulant $\log(m_r M(\theta))$, one-dimensional Cram\'er rate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Supermartingale barrier and confinement bound}\label{sec:barrier}
+
+\begin{lemma}[Exponential half-space avoidance]\label{lem:barrier}
+For a free red branching random walk under~\eqref{eq:kernel}--\eqref{eq:offspring} started from two particles at $0$ and $-e_1$, the probability that any descendant ever enters $H = \{x \in \Z^2 : x_1 \ge 1\}$ is at most $8 / 49$.
+\end{lemma}
+
+\begin{proof}
+For each generation $n \ge 0$, set $W_n = \sum_a 7^{X_a^{(1)}}$, summed over all red particles $a$ in generation $n$ with first coordinate $X_a^{(1)}$. Conditioning on $\mathcal{F}_n$ gives
+\[
+\E(W_{n + 1} \mid \mathcal{F}_n)
+= \frac{101}{100}\left(\frac{4}{5}\cdot\frac{1}{7} + \frac{1}{10}\cdot 7 + \frac{1}{10}\cdot 1\right) W_n
+= \frac{808}{875} W_n \le W_n.
+\]
+Hence $(W_n)_{n \ge 0}$ is a nonnegative supermartingale with $W_0 = 7^0 + 7^{-1} = 8/7$. Letting $\tau$ be the first generation with a particle in $H$, we have $W_\tau \ge 7$ on $\{\tau < \infty\}$, so optional stopping gives $7\Pp(\tau \le N) \le \E W_{\tau \wedge N} \le 8/7$ for every $N \ge 1$. Letting $N \to \infty$ gives $\Pp(\tau < \infty) \le 8/49$, controlling all vertical coordinates simultaneously.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:failure}]
+Let $E$ be the generation-$1$ event that both initial parents have one child, both children step by $-e_1$, and the blue child converts to red upon landing at the already red origin $0$. Because the two children land at distinct sites ($-e_1$ and $0$), no tie occurs and
+\[
+\Pp_p(E) = \frac{99}{100}\cdot\frac{3}{5}\cdot\left(\frac{4}{5}\right)^{\!2} p = \frac{1188}{3125}\, p.
+\]
+On $E$, generation~$1$ consists solely of two red particles at $-e_1$ and $0$, while the only blue site is $e_1 \in H$. Couple the subsequent interacting process with a free red process from $\{0, -e_1\}$ until the first visit to $e_1$. Whenever the free red forest never enters $H$ (probability at least $1 - 8/49 = 41/49$ by Lemma~\ref{lem:barrier}), the blue site $e_1$ is never revisited, so no blue particle is ever regenerated and $S_b = \{e_1\}$ forever. By independence of fresh generations,
+\[
+\Pp_p(S_b = \{e_1\}) \ge \Pp_p(E)\cdot\frac{41}{49} = \frac{48708}{153125}\, p. \qedhere
+\]
+\end{proof}
+
+Note also that the entire interacting population is locally transient for every $p \in [0, 1]$: putting $V_n = \sum_a 3^{X_a^{(1)}}$ over both types gives $\E(V_{n + 1} \mid \mathcal{F}_n) \le \frac{7}{5}(\frac{4}{15} + \frac{3}{10} + \frac{1}{10}) V_n = \frac{14}{15} V_n$ with $V_0 = 4$, so every site $z \in \Z^2$ receives expected total visits at most $60 \cdot 3^{-z_1} < \infty$.
+
+\section{Direct verification of exact free radial speeds}\label{sec:speeds}
+
+Because our kernel is locally transient, we prove the exact lattice-ray speed limits directly without invoking shape theorems requiring local recurrence (such as~\cite[Theorem~1.6]{CP}). Write $q = 4/5$, $r = 1/10$, and $s = 1/10$.
+
+\begin{lemma}[Repeated supercritical trials on the axis]\label{lem:trials}
+For either free process under~\eqref{eq:kernel}--\eqref{eq:offspring}, suppose integers $N, k \ge 1$ satisfy $\E[\text{gen-$N$ descendants at } -k e_1] > 1$. Then almost surely
+\[
+\liminf_{n \to \infty} \frac{R_n}{n} \ge \frac{k}{N}, \qquad \limsup_{\ell \to \infty} \frac{T(\ell)}{\ell} \le \frac{N}{k}.
+\]
+\end{lemma}
+
+\begin{proof}
+Retaining only descendants displaced by $-k e_1$ across each block of $N$ generations produces a bounded-offspring Galton--Watson process $(Z_j)_{j \ge 0}$ with mean $\mu > 1$, hence survival probability $\sigma > 0$, and on survival $Z_j$ grows eventually exponentially ($Z_j \ge C a^j$ for some $a \in (1, \mu)$ by a Chernoff bound and Borel--Cantelli).
+
+Follow the first-child genealogical line forever (always available since $K_i \ge 1$). Its vertical coordinate is a lazy simple symmetric walk on $\Z$, hence returns to $0$ infinitely often almost surely. At every visit to height $0$, independently with probability $\Pp(K_i = 2) q > 0$, a second child lands on the horizontal axis and initiates a disjoint subtree whose block process survives with probability $\sigma > 0$. By independence across infinitely many visits, some block process started at $(x e_1, t_0)$ survives almost surely, placing particles at $(x - j k) e_1$ at time $t_0 + j N$ and proving $\liminf R_n / n \ge k / N$. Moreover, on survival, from each of the $Z_j$ particles at $(x - j k) e_1$, the first-child line takes $h$ consecutive left steps with probability $q^h \ge q^k$ ($1 \le h \le k$). Across $Z_j \ge a^{j/2}$ independent subtrees, the failure probability $(1 - q^k)^{Z_j}$ is summable, so by Borel--Cantelli all intermediate sites between consecutive blocks are visited within $k$ generations for all large $j$, giving $\limsup T(\ell) / \ell \le N / k$.
+\end{proof}
+
+\begin{proposition}[Free blue left-ray speed]\label{prop:blue}
+The free blue process satisfies $R_n / n \to 1$ and $T(k) / k \to 1$ almost surely.
+\end{proposition}
+
+\begin{proof}
+The expected number of blue children at $-e_1$ is $m_b q = (7/5)(4/5) = 28/25 > 1$, so Lemma~\ref{lem:trials} with $N = k = 1$ gives $\liminf R_n / n \ge 1$ and $\limsup T(k) / k \le 1$, while single-step nearest-neighbor jumps give the reverse inequalities. (Explicitly, the all-left offspring generating function $f(z) = \frac{3}{5}(\frac{1}{5} + \frac{4}{5} z) + \frac{2}{5}(\frac{1}{5} + \frac{4}{5} z)^2$ has extinction root $17/32$, giving per-trial survival $15/32$.)
+\end{proof}
+
+\begin{proposition}[Free red left-ray speed]\label{prop:red}
+Set $M(\theta) = \frac{4}{5} e^\theta + \frac{1}{10} e^{-\theta} + \frac{1}{10}$, $\kappa(\theta) = \log(\frac{101}{100} M(\theta))$, and $c_r = \inf_{\theta > 0} \kappa(\theta) / \theta$. Then the free red process satisfies
+\[
+\frac{R_n}{n} \longrightarrow c_r, \qquad \frac{T(k)}{k} \longrightarrow \frac{1}{c_r} \quad \text{a.s.}, \qquad \frac{7}{10} < c_r < \frac{19}{20}.
+\]
+\end{proposition}
+
+\begin{proof}
+For any $c > c_r$, choose $\theta > 0$ with $\kappa(\theta) - \theta c < 0$. By Markov's inequality, the probability that generation $n$ contains any particle with $-X^{(1)} \ge c n$ is at most $\exp(n(\kappa(\theta) - \theta c))$, which is summable in $n$, yielding $\limsup R_n / n \le c_r$ (and $\liminf T(k) / k \ge 1 / c_r$ once $c_r > 0$).
+
+Put $\phi = \log M$. Then $\phi'(0) = 7/10$, $\phi'' > 0$, $\phi'(\theta) \uparrow 1$, and $H(\theta) = \theta \kappa'(\theta) - \kappa(\theta)$ increases strictly from $-\log(101/100) < 0$ to $-\log(101/125) > 0$, giving a unique minimizer $\theta_* > 0$ with $c_r = \phi'(\theta_*) > 7/10$. For any $c \in (7/10, c_r)$, choose $\theta \in (0, \theta_*)$ with $\phi'(\theta) = c$, and tilt the four jump weights to $a = q e^\theta / M(\theta)$, $b = r e^{-\theta} / M(\theta)$, and $w = (1/20) / M(\theta)$ (each vertical direction). Their relative entropy is $I(c) = \theta c - \log M(\theta) < I(c_r) = \log m_r$. Setting $L_N = \lfloor N w \rfloor$, $B_N = \lfloor N b \rfloor$, $A_N = N - B_N - 2 L_N$, and $k_N = A_N - B_N$ gives $k_N / N \to c$ and, by Stirling's formula on the single multinomial term with counts $(A_N, B_N, L_N, L_N)$,
+\[
+\liminf_{N \to \infty} \frac{1}{N} \log \Pp(S_N = -k_N e_1) \ge -I(c) > -\log m_r.
+\]
+Hence $m_r^N \Pp(S_N = -k_N e_1) > 1$ for all large $N$; applying Lemma~\ref{lem:trials} and letting $c \uparrow c_r$ along a countable sequence proves $R_n / n \to c_r$ and $T(k) / k \to 1 / c_r$ almost surely.
+
+Finally, at $\theta = \log 10$ and $c = 19/20$, the exact Chernoff factor is $81911 / (10000 \cdot 10^{19/20}) < 1$, certified without logarithms by the exact integer inequality $81911^{20} < 10^{99}$. Thus $c_r < 19/20$. (Similarly, $5959^{59} \cdot 4^{46} > 5000^{59} \cdot 5^{46}$ certifies $c_r > 46/59 > 7/10$.)
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:blue} and~\ref{prop:red} establish the speed inequality $1 > 19/20 > c_r > 7/10$. At $p = 0$, for all sufficiently large $k$, blue arrives at $-k e_1$ at time $k + o(k)$ whereas red arrives at time $k / c_r + o(k) > k + o(k)$, so blue permanently colors every sufficiently distant negative-axis site and $\Pp_0(G_b) = 1$. Combined with~\eqref{eq:failure}, this proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Computational verification and numerical illustrations}\label{sec:figures}
+
+The archived Python scripts \texttt{verify\_exact.py} and \texttt{verify\_independent.py} evaluate all rational constants and bounds. They verify $808/875$, $8/49$, $1188/3125$, $48708/153125$, $14/15$, and the blue fixed point $17/32$ in exact \texttt{Fraction} arithmetic, check the integer certificate $81911^{20} < 10^{99}$ and $90$-digit moment inequalities, and match exact two-dimensional lattice convolution against multinomial enumeration for $1 \le n \le 8$ (exhibiting an explicit red supercritical axis block at $N = 1300, k = 988$ with mean $\approx 1.3328 > 1$). They also verify the exact generating-function recurrence
+\[
+h_{n + 1}(k) = \frac{101}{100}\, a_n(k) - \frac{1}{100}\, a_n(k)^2
+\]
+against the barrier $7^{-k}$ through horizon $n = 1{,}000$. Figures~\ref{fig:speed},~\ref{fig:potential}, and~\ref{fig:probability} visualize the common Cram\'er rate function ($c_r \approx 0.786033$), the supermartingale barrier mechanism, and $12{,}000$ independent synchronous Monte Carlo runs per $p$ through generation $T = 120$ (with $95\%$ exact Clopper--Pearson intervals~\cite{ClopperPearson}). Whether a radial speed advantage guarantees $\Pp_p(G_b) = 1$ for small $p > 0$ under an additional local-recurrence or zero-drift assumption remains open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_ray_speed_and_rate_function.pdf}
+\caption{Common jump rate and distinct branching thresholds. (a) One-dimensional Cram\'er rate $I(c)$ crossing $\log m_r$ at $c_r \approx 0.786033 \in (7/10, 19/20)$ while $\log m_b > I(1)$. (b) Directional radial envelopes of the two-dimensional rate sublevel sets $\mathcal{K}_i = \{v : J(v) \le \log m_i\}$.}
+\label{fig:speed}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_supermartingale_halfspace_avoidance.pdf}
+\caption{Drift confinement mechanism. (a) Base-$7$ potential landscape with initial mass $8/7$ and threshold $7$ at $x_1 = 1$, giving avoidance probability at least $41/49$. (b) Generation-$1$ event $E$ of probability $(1188/3125) p$, leaving $e_1$ vacant and red particles at $-e_1, 0$.}
+\label{fig:potential}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_confinement_probability_vs_p.pdf}
+\caption{Direct finite-horizon simulations ($12{,}000$ runs per $p$ through $T = 120$, $95\%$ Clopper--Pearson bars) alongside the proved all-time lower bound $(48708/153125) p$. (a) Singleton-coloring and elimination-subevent frequencies. (b) Subevent frequency divided by $p$ versus the independent branching-recursion prediction.}
+\label{fig:probability}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the converting competing branching random walk model and Section~1.1 open question of M.~Deijfen and T.~Vilkas~\cite{DV}. Background on branching random walk shapes and coexistence appears in J.~D.~Biggins~\cite{Biggins}, F.~Comets and S.~Popov~\cite{CP}, and P.~P.~Ghosh and B.~Jahnel~\cite{GJ}; exact binomial intervals in Figure~\ref{fig:probability} follow~\cite{ClopperPearson}. While the $p = 0$ speed-advantage result and microscopic reach-advantage theorem are prior work~\cite{DV}, the common-support drift-confinement counterexample with linear bound $(48708/153125) p$ (Theorem~\ref{thm:main}), the base-$7$ half-space barrier (Lemma~\ref{lem:barrier}), and the self-contained local-transience-safe exact-ray speed verification (Lemma~\ref{lem:trials} and Propositions~\ref{prop:blue}--\ref{prop:red}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/converting-brw-drift-confinement}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{verify\_exact.py} and \texttt{verify\_independent.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{DV,Biggins,CP}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including checking $p = 0$ versus $p \in (0, 1]$, zero tie sensitivity, and exact integer Chernoff bounds), exact rational and arbitrary-precision Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as invoking a locally recurrent shape theorem on a transient kernel or equating projected one-dimensional speeds with lattice-ray speeds) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal articles~\cite{DV,Biggins,CP}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational \texttt{Fraction} arithmetic, integer certificates ($81911^{20} < 10^{99}$), 90-digit decimal checks, and double-precision recurrence checks (tolerance $10^{-12}$) across 1000 steps ($n \le 1000$), 8 cases ($1 \le n \le 8$) of exact two-dimensional convolution, an exact supercritical red block ($N = 1300, k = 988$), and 120000 runs ($T \le 120$) of illustrative finite-horizon simulation, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, simulations, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{DV}
+M.~Deijfen and T.~Vilkas,
+\emph{Competition on $\mathbb{Z}^d$ driven by branching random walk},
+Electron. Commun. Probab. \textbf{28} (2023), paper no.~15, 1--11,
+\href{https://doi.org/10.1214/23-ECP521}{doi:10.1214/23-ECP521}, arXiv:2203.14166v1.
+
+\bibitem{GJ}
+P.~P.~Ghosh and B.~Jahnel,
+\emph{Coexistence for competing branching random walks with identical asymptotic shape on $\mathbb{Z}^d$},
+arXiv:2512.09153, 2025.
+
+\bibitem{Biggins}
+J.~D.~Biggins,
+\emph{The asymptotic shape of the branching random walk},
+Adv. in Appl. Probab. \textbf{10} (1978), 62--84,
+\href{https://doi.org/10.2307/1426719}{doi:10.2307/1426719}.
+
+\bibitem{CP}
+F.~Comets and S.~Popov,
+\emph{On multidimensional branching random walks in random environment},
+Ann. Probab. \textbf{35} (2007), 68--114, arXiv:math/0507126v1.
+
+\bibitem{ClopperPearson}
+C.~J.~Clopper and E.~S.~Pearson,
+\emph{The use of confidence or fiducial limits illustrated in the case of the binomial},
+Biometrika \textbf{26} (1934), 404--413,
+\href{https://doi.org/10.1093/biomet/26.4.404}{doi:10.1093/biomet/26.4.404}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
